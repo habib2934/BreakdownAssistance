@@ -1,0 +1,53 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.gms.google.services)
+}
+
+android {
+    namespace 'com.habibur.breakdown_assistance'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.habibur.breakdown_assistance"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    buildFeatures {
+        viewBinding = true
+        dataBinding = true
+        buildConfig = true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    implementation libs.play.services.maps
+    implementation libs.play.services.location
+    implementation libs.core.splashscreen
+    implementation libs.firebase.auth
+    implementation libs.firebase.firestore
+    implementation libs.glide
+    implementation libs.firebase.storage
+    implementation libs.gson
+    implementation(files("libs/sslCommerzSdk.aar"))
+    implementation libs.recyclerview
+}
